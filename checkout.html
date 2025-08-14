@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checkout</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fa;
+    margin: 0; padding: 0;
+  }
+  .container {
+    max-width: 600px;
+    background: #fff;
+    margin: 50px auto;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  }
+  h2 {
+    margin-bottom: 25px;
+    color: #222;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #444;
+  }
+  input[type="text"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 1.8px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+  textarea {
+    min-height: 90px;
+  }
+  button {
+    width: 100%;
+    background-color: #007bff;
+    color: white;
+    padding: 15px 0;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Place Your Order</h2>
+  <form id="checkoutForm" method="POST" action="checkout.php">
+    <label for="fullname">Full Name *</label>
+    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required />
+
+    <label for="shipping_address">Shipping Address *</label>
+    <textarea id="shipping_address" name="shipping_address" placeholder="Enter your shipping address" required></textarea>
+
+    <label for="order_type">Order Type</label>
+    <select id="order_type" name="order_type">
+      <option value="online" selected>Online</option>
+      <option value="walk-in">Walk-in</option>
+    </select>
+
+    <label for="staff_id">Staff ID (only for walk-in)</label>
+    <input type="text" id="staff_id" name="staff_id" placeholder="Enter staff ID or leave blank" />
+
+    <label for="table_id">Table ID (only for walk-in)</label>
+    <input type="text" id="table_id" name="table_id" placeholder="Enter table ID or leave blank" />
+
+    <!-- Hidden cart input -->
+    <input type="hidden" id="cart" name="cart" />
+
+    <button type="submit">Submit Order</button>
+  </form>
+</div>
+
+<script>
+  // Example cart items (replace with real cart data)
+  const exampleCart = [
+    { id: 101, name: "Pizza", price: 12.50, qty: 1 },
+    { id: 102, name: "Pasta", price: 9.75, qty: 2 }
+  ];
+
+  const form = document.getElementById('checkoutForm');
+  const cartInput = document.getElementById('cart');
+
+  form.addEventListener('submit', function(event) {
+    // Before submitting, set cart input value as JSON string
+    cartInput.value = JSON.stringify(exampleCart);
+
+    // Basic validation can go here if needed
+  });
+</script>
+
+</body>
+</html>
